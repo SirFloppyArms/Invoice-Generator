@@ -249,12 +249,19 @@ def main() -> None:
     if skipped:
         print(f"{Colors.YELLOW}⊘ {len(skipped)} invoice(s) skipped (below $150 threshold){Colors.RESET}")
     
-    # Delete master file after processing
-    try:
-        os.remove(master_file)
-        print(f"{Colors.GREEN}✓ Master file cleaned up{Colors.RESET}")
-    except OSError:
-        print(f"{Colors.YELLOW}⚠ Could not delete master file. Please remove it manually.{Colors.RESET}")
+    # Ask whether to delete master file after processing
+    while True:
+        delete_choice = input(f"{Colors.YELLOW}Delete master template file? (y/n): {Colors.RESET}").strip().lower()
+        if delete_choice in ("y", "n"):
+            break
+        print(f"{Colors.RED}Please enter 'y' or 'n'.{Colors.RESET}")
+
+    if delete_choice == "y":
+        try:
+            os.remove(master_file)
+            print(f"{Colors.GREEN}✓ Master file cleaned up{Colors.RESET}")
+        except OSError:
+            print(f"{Colors.YELLOW}⚠ Could not delete master file. Please remove it manually.{Colors.RESET}")
 
     print(f"\n{Colors.BOLD}{Colors.GREEN}✓ Success! {len(generated)} PDF(s) created.{Colors.RESET}")
     print(f"{Colors.CYAN}Saved in: {invoices_dir}{Colors.RESET}")
