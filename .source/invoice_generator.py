@@ -177,6 +177,19 @@ def main() -> None:
                     data = extractor.find_entry_by_date_new_format(doctor_key, check_date)
                 else:
                     data = extractor.find_entry_by_date(doctor_key, check_date)
+
+                entry_amount = extractor.get_amount_due(data)
+
+                # If the first (target) entry is already >= $150, invoice just that
+                if not entries_to_merge and entry_amount >= 150.0:
+                    entries_to_merge.insert(0, data)
+                    accumulated_dates.insert(0, check_date)
+                    current_total = entry_amount
+                    break
+
+                # If we hit a >= $150 entry while accumulating smaller ones, stop
+                if entry_amount >= 150.0:
+                    break
                 
                 entries_to_merge.insert(0, data)
                 accumulated_dates.insert(0, check_date)

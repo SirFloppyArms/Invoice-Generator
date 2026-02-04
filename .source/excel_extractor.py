@@ -483,20 +483,27 @@ class DoctorBillingExtractor:
             'entry': {}
         }
         
-        # Get all numeric keys from first entry
-        first_entry = entries[0]['entry']
+        # Build a union of all keys across entries
+        all_keys = set()
+        for entry in entries:
+            all_keys.update(entry['entry'].keys())
+
         merged_entry = {}
-        
-        for key, value in first_entry.items():
+        for key in all_keys:
             if key == 'date':
                 # For date, we'll handle this separately
                 continue
-            elif isinstance(value, (int, float)):
-                # Sum all numeric values
+
+            # Determine if the key is numeric in any entry
+            is_numeric = any(isinstance(e['entry'].get(key, None), (int, float)) for e in entries)
+            if is_numeric:
                 merged_entry[key] = sum(e['entry'].get(key, 0.0) for e in entries)
             else:
-                # Keep first non-numeric value
-                merged_entry[key] = value
+                # Keep first non-numeric value encountered
+                for e in entries:
+                    if key in e['entry']:
+                        merged_entry[key] = e['entry'][key]
+                        break
         
         # Set the date as the last date in the sequence
         merged_entry['date'] = entries[-1]['entry']['date']
