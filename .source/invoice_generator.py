@@ -47,33 +47,33 @@ def prompt_for_date() -> datetime.date:
 
 def find_master_file(base_dir: str) -> str:
     # First check in base_dir
-    target = os.path.join(base_dir, "KFMC Master Template copy.xlsx")
+    target = os.path.join(base_dir, "Kingsbury Family Medical Centre Master Template.xlsx")
     if os.path.exists(target):
         return target
 
-    # fallback to any file that starts with KFMC Master Template in base_dir
+    # fallback to any file that starts with Kingsbury Family Medical Centre in base_dir
     for name in os.listdir(base_dir):
-        if name.lower().startswith("kfmc master template") and name.lower().endswith(".xlsx"):
+        if name.lower().startswith("kingsbury family medical centre") and name.lower().endswith(".xlsx"):
             return os.path.join(base_dir, name)
     
     # Check parent directory as fallback
     parent_dir = os.path.dirname(base_dir)
     if parent_dir != base_dir:
-        target = os.path.join(parent_dir, "KFMC Master Template copy.xlsx")
+        target = os.path.join(parent_dir, "Kingsbury Family Medical Centre Master Template.xlsx")
         if os.path.exists(target):
             # Copy it to current directory for use
             import shutil
-            dest = os.path.join(base_dir, "KFMC Master Template copy.xlsx")
+            dest = os.path.join(base_dir, "Kingsbury Family Medical Centre Master Template.xlsx")
             try:
                 shutil.copy2(target, dest)
                 return dest
             except:
                 pass
         
-        # Check for any KFMC Master Template file in parent
+        # Check for any Kingsbury Family Medical Centre file in parent
         try:
             for name in os.listdir(parent_dir):
-                if name.lower().startswith("kfmc master template") and name.lower().endswith(".xlsx"):
+                if name.lower().startswith("kingsbury family medical centre") and name.lower().endswith(".xlsx"):
                     dest = os.path.join(base_dir, name)
                     import shutil
                     shutil.copy2(os.path.join(parent_dir, name), dest)
@@ -118,10 +118,6 @@ def main() -> None:
     
     base_dir = get_base_dir()
     templates_dir = resolve_templates_dir(base_dir)
-    invoices_dir = os.path.join(base_dir, "invoices")
-    
-    # Ensure invoices directory exists
-    os.makedirs(invoices_dir, exist_ok=True)
 
     if not os.path.isdir(templates_dir):
         print(f"{Colors.RED}✗ Templates folder not found: {templates_dir}{Colors.RESET}")
@@ -130,11 +126,18 @@ def main() -> None:
 
     master_file = find_master_file(base_dir)
     if not master_file:
-        print(f"{Colors.RED}✗ Could not find 'KFMC Master Template copy.xlsx' in this folder.{Colors.RESET}")
+        print(f"{Colors.RED}✗ Could not find 'Kingsbury Family Medical Centre Master Template.xlsx' in this folder.{Colors.RESET}")
         input(f"{Colors.YELLOW}Press Enter to exit...{Colors.RESET}")
         sys.exit(1)
 
     invoice_date = prompt_for_date()
+    
+    # Create invoices directory with date-based name (e.g., Jan 31 26 OH)
+    month_name = invoice_date.strftime('%b')
+    day = invoice_date.strftime('%d').lstrip('0')
+    year_2digit = invoice_date.strftime('%y')
+    invoices_dir = os.path.join(base_dir, f"{month_name} {day} {year_2digit} OH")
+    os.makedirs(invoices_dir, exist_ok=True)
     templates = get_templates(templates_dir)
 
     if not templates:
@@ -185,8 +188,8 @@ def main() -> None:
                     merged = extractor.merge_entries(entries_to_merge)
                     current_total = extractor.get_amount_due(merged)
                 
-                # If we've reached $150 or more, or we're at the target date, stop
-                if current_total >= 150.0 or check_date == invoice_date:
+                # If we've reached $150 or more, stop accumulating
+                if current_total >= 150.0:
                     break
             
             # Check if we should generate an invoice
