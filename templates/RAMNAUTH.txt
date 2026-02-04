@@ -1,0 +1,16 @@
+# Invoice Template for Dr. Ramnauth
+# Define which fields to display on the invoice
+
+[Doctor]
+name = Dr. Y. Ramnauth
+abb = YR
+
+[Fields]
+# Available fields: mb_health, wcb, total, overhead_pct, private, private_credit, amount_due
+# Format: field_key = Display Label
+mb_health = MB Health Billings
+wcb = WCB Billings
+overhead_pct = Physician Overhead Fees (20%)
+private = Private Billings
+private_credit = Private Billings Overhead Credit (80%)
+amount_due = Amount Due

@@ -1,0 +1,19 @@
+# Invoice Template for Dr. Salter-Oliver
+# Define which fields to display on the invoice
+
+[Doctor]
+name = Dr. B. Salter-Oliver
+abb = BSO
+
+[Fields]
+# Format: field_key = Display Label
+mb_health = MB Health Billings
+ics = Indirect Clinical Services (ICS)
+abpp_dc = Age based panel payments (ABPP) & FM+ Disease clusters (DC)
+mb_health_minus = MB Health Billings (minus ICS, ABPP & DC)
+wcb = WCB Billings
+overhead_25 = Overhead on MB Health (minus ICS, ABPP, & DC) & WCB billings (25%)
+overhead_15 = Overhead on ABPP & DC (15%)
+private = Private Billings
+private_credit = Private Billings Overhead Credit (75%)
+amount_due = Amount Due

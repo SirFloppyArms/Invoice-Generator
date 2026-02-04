@@ -1,0 +1,18 @@
+# Invoice Template for Dr. Heinrichs
+# Define which fields to display on the invoice
+
+[Doctor]
+name = Dr. K. Heinrichs
+abb = KH
+
+[Fields]
+# Format: field_key = Display Label
+mid_month_mb = MB Health (Mid month)
+mid_month_wcb = WCB (Mid month)
+month_end_mb = MB Health (Month end)
+month_end_wcb = WCB (Month end)
+private = Private Billings
+total_earnings = Total Earnings
+flat_overhead = Flat Overhead
+oh_minus_private = Private Billings Collected by KFMC
+total_overhead = Amount Due
