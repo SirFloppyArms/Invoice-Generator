@@ -1,0 +1,14 @@
+# Clinic details printed on every invoice.
+# Leave tax_number or payment_terms blank to show "Not specified".
+# Doctor names, abbreviations, and line labels belong in each doctor's file.
+
+[Clinic]
+name = Kingsbury Family Medical Centre
+address = Unit 7-1099 Kingsbury Ave., Winnipeg, Manitoba, R2P 2P9
+phone = 204-615-8550
+fax = 204-615-8089
+title = Manitoba Health Billings & Overhead Fees
+# Minimum balance before an invoice is produced. Smaller periods are carried forward.
+minimum_invoice = 150.00
+tax_number =
+payment_terms =
